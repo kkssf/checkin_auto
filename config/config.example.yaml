@@ -1,0 +1,42 @@
+device:
+  serial: ""           # optional adb serial, empty = default/first device
+  package: com.example.checkin
+  pre_wait_ms: 2500      # wait after app launch before actions
+  post_wait_ms: 2000      # wait after actions before screenshot
+
+preview:
+  interval_ms: 500       # live preview refresh interval in ms
+
+workflow:
+  actions:
+    - tap: [540, 1700]   # screen coords for check-in button
+      wait_ms: 800
+    - tap: [540, 1850]   # confirm button
+      wait_ms: 500
+
+screenshot:
+  path: screenshots/checkin.png
+  use_timestamp: true     # if true, appends _YYYYmmdd_HHMMSS
+
+smtp:
+  host: smtp.example.com
+  port: 465
+  user: you@example.com
+  password: app_password  # app-specific password
+  to: recipient@example.com
+  subject: Daily check-in
+  body: "See attached screenshot"
+ 
+# Optional scheduling: enable daily automatic run at specified HH:MM
+schedule:
+  enabled: false
+  # time can be a single string or a list of strings (multiple daily times)
+  time:
+    - "08:30"
+    - "20:30"
+
+# 无人值守模式：当 GUI 无操作超过指定分钟后进入，若 ADB 断开则发送邮件告警
+unattended:
+  enabled: false
+  idle_minutes: 10
+

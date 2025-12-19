@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+
+# PyInstaller
+build/
+dist/
+*.spec
+
+# Config
+config/config.yaml
+!config/config.example.yaml
+
+# Logs
+*.log
+watchdog.log
+
+# Local files
+stop_watchdog.txt
+screenshots/
